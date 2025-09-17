@@ -4,23 +4,18 @@ import "./Detail.css";
 function Detail({ rooms }) {
   const { id } = useParams();
   const navigate = useNavigate();
+  const room = rooms[id];
 
-  const room = rooms.find((item) => item.id === parseInt(id));
-
-  if (!room) {
-    return <div>존재하지 않는 매물입니다.</div>;
-  }
+  if (!room) return <p>매물을 찾을 수 없습니다.</p>;
 
   return (
-    <div className="detail">
+    <div className="detail-page">
       <h2>{room.title}</h2>
+      {room.isReported && <p className="reported">⚠ 이 매물은 허위신고 되었습니다.</p>}
       <p>{room.content}</p>
-      <p>가격: {room.price.toLocaleString()} 원</p>
+      <p className="price">가격: {room.price.toLocaleString()} 원</p>
       <img src={room.image} alt={room.title} className="detail-img" />
-
-      <div className="detail-footer">
-        <button className="close-btn" onClick={() => navigate(-1)}>닫기</button>
-      </div>
+      <button className="close-btn" onClick={() => navigate(-1)}>닫기</button>
     </div>
   );
 }

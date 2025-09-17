@@ -5,16 +5,20 @@ function RoomModal({ room, onClose }) {
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="modal-box"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {room.reported && (
+          <div className="reported-banner">
+            ⚠ 이 매물은 허위매물로 신고되었습니다
+          </div>
+        )}
         <h2>{room.title}</h2>
         <p>{room.content}</p>
         <p className="price">{room.price.toLocaleString()} 원</p>
         <img src={room.image} alt={room.title} />
-        <div className="modal-footer">
-          <button className="close-btn" onClick={onClose}>
-            닫기
-          </button>
-        </div>
+        <button onClick={onClose}>닫기</button>
       </div>
     </div>
   );

@@ -1,23 +1,28 @@
-import { useState } from "react";
-import RoomList from "../../components/RoomList/RoomList";
-import RoomModal from "../../components/RoomModal/RoomModal";
+import { Link } from "react-router-dom";
 import "./Wolse.css";
 
-function Wolse({ rooms }) {
-  const [selectedRoom, setSelectedRoom] = useState(null);
-
+function Wolse({ rooms, onReport }) {
   return (
-    <div className="wolse">
-      <h1>월세 매물 리스트</h1>
-      <RoomList rooms={rooms} onSelectRoom={setSelectedRoom} />
-      
-      {/* 모달 팝업 */}
-      {selectedRoom && (
-        <RoomModal
-          room={selectedRoom}
-          onClose={() => setSelectedRoom(null)}
-        />
-      )}
+    <div className="wolse-list">
+      <h2>월세 매물 리스트</h2>
+      <div className="room-grid">
+        {rooms.map((room, i) => (
+          <div className="room-card" key={i}>
+            <Link to={`/detail/${i}`}>
+              <img src={room.image} alt={room.title} className="room-img" />
+              <h3>{room.title}</h3>
+              <p>{room.price.toLocaleString()} 원</p>
+            </Link>
+            {room.isReported ? (
+              <p className="reported">⚠ 허위매물</p>
+            ) : (
+              <button className="report-btn" onClick={() => onReport(i)}>
+                허위매물 신고
+              </button>
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

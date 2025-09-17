@@ -10,7 +10,17 @@ import Detail from "./pages/Detail/Detail";
 import "./App.css";
 
 function App() {
-  const [rooms] = useState(data);
+  const [rooms, setRooms] = useState(data);
+
+  // 허위매물 신고 처리 함수
+  const handleReport = (id) => {
+    setRooms((prevRooms) =>
+      prevRooms.map((room, index) =>
+        index === id ? { ...room, isReported: true } : room
+      )
+    );
+    alert("신고가 완료되었습니다.");
+  };
 
   return (
     <BrowserRouter>
@@ -33,7 +43,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/maemae" element={<Maemae />} />
             <Route path="/jeonse" element={<Jeonse />} />
-            <Route path="/wolse" element={<Wolse rooms={rooms} />} />
+            <Route path="/wolse" element={<Wolse rooms={rooms} onReport={handleReport} />} />
             <Route path="/about" element={<About />} />
             <Route path="/detail/:id" element={<Detail rooms={rooms} />} />
             <Route path="*" element={<div>404 Not Found</div>} />

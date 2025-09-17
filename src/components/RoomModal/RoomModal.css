@@ -65,3 +65,13 @@
 .close-btn:hover {
   background-color: #2980b9;
 }
+
+.reported-banner {
+  background: #ffcccc;
+  color: #e74c3c;
+  font-weight: bold;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  text-align: center;
+}

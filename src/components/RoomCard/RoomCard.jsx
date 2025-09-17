@@ -1,14 +1,32 @@
-// src/components/RoomCard/RoomCard.jsx
-import { Link } from "react-router-dom";
+import { useState } from "react";
 import "./RoomCard.css";
 
-function RoomCard({ room }) {
+function RoomCard({ room, onClick }) {
+  const [reported, setReported] = useState(false);
+
+  const handleReport = (e) => {
+    e.stopPropagation(); // 상위 클릭 막기
+    setReported(true);
+    alert("해당 매물이 허위매물로 신고되었습니다.");
+  };
+
   return (
-    <Link to={`/detail/${room.id}`} className="room-card">
+    <div className="room-card" onClick={onClick}>
       <img src={room.image} alt={room.title} />
-      <h4>{room.title}</h4>
+      <h3>{room.title}</h3>
       <p>{room.price.toLocaleString()} 원</p>
-    </Link>
+
+      {reported ? (
+        <p className="reported">⚠ 허위매물</p>
+      ) : (
+        <button
+          className="report-btn"
+          onClick={handleReport}
+        >
+          허위매물 신고
+        </button>
+      )}
+    </div>
   );
 }
 
