@@ -1,0 +1,45 @@
+.detail {
+  text-align: center;
+  padding: 30px;
+}
+
+.detail h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+.detail p {
+  font-size: 1.1rem;
+  margin: 8px 0;
+  color: #555;
+}
+
+.detail-img {
+  max-width: 600px;
+  width: 100%;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.detail-footer {
+  width: 100%;
+  display: flex;
+  justify-content: center; /* 가로 중앙 */
+  margin-top: 20px;
+}
+
+.close-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #3498db;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.close-btn:hover {
+  background-color: #2980b9;
+}
